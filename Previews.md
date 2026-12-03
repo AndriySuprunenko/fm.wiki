@@ -1,0 +1,33 @@
+# Previews
+
+The right pane previews the entry under the cursor. Previews are built in the background, so moving quickly through a folder never blocks. Recent previews are cached.
+
+The header shows the name, size, modification date and permissions. `J` / `K` scroll the preview.
+
+## What you see
+
+| Entry | Preview |
+|---|---|
+| Folder | its contents |
+| Text and code | the first 300 lines (up to 64 KB), with syntax highlighting chosen by file type |
+| Images | PNG, JPEG, GIF, WebP, BMP, ICO, TIFF, shown scaled to fit |
+| PDF, Office, fonts, video… (macOS) | a Quick Look thumbnail |
+| Other binary files | a hex dump of the first 1 KB |
+
+## Quick Look (macOS)
+
+On macOS, fm asks Quick Look for thumbnails of these types:
+
+- Documents: `pdf`, `doc`, `docx`, `xls`, `xlsx`, `ppt`, `pptx`, `pages`, `numbers`, `key`, `rtf`, `epub`
+- Images: `svg`, `heic`, `heif`, `avif`, `psd`, `ai`, `eps`, `raw`, `cr2`, `nef`, `dng`
+- Video: `mov`, `mp4`, `m4v`, `avi`, `3gp`
+- Fonts: `ttf`, `otf`, `ttc`, `woff`, `woff2`
+- 3D: `usdz`, `stl`, `obj`
+
+If Quick Look can't make a thumbnail within a few seconds, fm falls back to the text or hex preview.
+
+## Syntax theme
+
+The colors of code previews come from `theme.syntax` in the [[Configuration]]. The default is `base16-ocean.dark` in dark mode and `InspiredGitHub` in light mode. Available themes:
+
+`base16-ocean.dark`, `base16-eighties.dark`, `base16-mocha.dark`, `base16-ocean.light`, `InspiredGitHub`, `Solarized (dark)`, `Solarized (light)`

@@ -1,0 +1,118 @@
+# Configuration
+
+## The config file
+
+fm reads `~/.config/fm/config.toml`. You can move it:
+
+1. `$FM_CONFIG`, if set, is the full path of the file.
+2. Otherwise `$XDG_CONFIG_HOME/fm/config.toml`, if `XDG_CONFIG_HOME` is set.
+3. Otherwise `~/.config/fm/config.toml`.
+
+Every setting is optional. With no file, fm uses the defaults.
+
+### Creating it
+
+Type `:config` in fm. The first time, it creates the file from a template that lists **every option and every default key**, all commented out, and opens it in your editor. To change something, remove the `# ` in front of that line and edit the value.
+
+### Applying changes
+
+Save the file. fm notices within a second and applies the change, with no restart. `:source` reloads it immediately. (The one exception is `hide_window_decorations`, which applies when fm starts.)
+
+If something is wrong, fm shows a warning in the status line and uses the default for that setting. A file with broken TOML is ignored as a whole until you fix it. The full list of warnings is at the bottom of the help (`?`).
+
+## `[general]`
+
+| Option | Default | What it does |
+|---|---|---|
+| `show_hidden` | `false` | show files that start with a dot |
+| `editor` | none | command for `:config` and bulk rename, e.g. `"kitty nvim"` or `"code --wait"` |
+| `ratios` | `[1, 4, 3]` | widths of the parent : current : preview panes |
+| `zoom` | `1.0` | UI scale, from `0.5` to `3.0` |
+| `hide_window_decorations` | `"no"` | `"titlebar-only"` or `"yes"`, see [[Tiling Window Managers]] |
+
+**editor:** the file name is added at the end of the command. fm can't show a terminal itself, so a terminal editor needs a terminal around it: `"kitty nvim"`, `"alacritty -e nvim"`, `"wezterm start nvim"`. For bulk rename fm waits until the editor exits, so GUI editors need their "wait" flag: `"code --wait"`, `"zed --wait"`, `"subl -w"`.
+
+The environment variable `FM_EDITOR` overrides `editor`. With neither set, `:config` opens the file in the system's default text editor and bulk rename uses the built-in editor.
+
+## `[theme]`
+
+| Option | Default | What it does |
+|---|---|---|
+| `mode` | `"dark"` | `"dark"` or `"light"` for the whole window |
+| `syntax` | depends on mode | code colors in the preview, see [[Previews]] |
+| `dir` | blue | folders, path bar, normal-mode badge |
+| `link` | cyan | symlinks |
+| `mark` | amber | marked files, visual mode, fuzzy-match highlights, bookmark keys |
+| `yank` | green | yanked files, messages, progress bars |
+| `cut` | red | cut files, delete warnings |
+
+Colors are `"#rrggbb"` or `"#rgb"`. The defaults change with `mode` so they stay readable on a light background.
+
+## `[keymap]`
+
+Each line gives an action one key or a list of keys. The action names are in the **Config name** column of [[Keys]] and in the template.
+
+```toml
+[keymap]
+down = ["j", "<C-n>"]   # a list of keys
+find = "<C-p>"          # one key
+trash = []              # unbind
+```
+
+The rules:
+
+- Setting an action **replaces** all its default keys.
+- A key you give to one action is **taken away** from any other default action that had it. (fm warns if you give the same key to two actions yourself.)
+- `[]` unbinds an action.
+- Sequences work: `"gx"` is `g` then `x`. A count still goes in front: `3gx`.
+- fm warns when a key can never fire because a longer sequence starts with it.
+
+### Key names
+
+| Write | For |
+|---|---|
+| `a` `G` `?` `.` | a single character (case matters) |
+| `gg` `gt` | a sequence |
+| `<C-d>` | Ctrl-d (also `<ctrl-d>`) |
+| `<D-s>` | Cmd-s on macOS (also `<cmd-s>`) |
+| `<Esc>` `<CR>` `<Space>` `<Tab>` `<BS>` `<Del>` | Escape, Enter (also `<enter>`), Space, Tab, Backspace, Delete |
+| `<Up>` `<Down>` `<Left>` `<Right>` | arrows |
+| `<PageUp>` `<PageDown>` `<Home>` `<End>` | |
+| `<lt>` | the `<` character |
+
+## Shell commands: `[[run]]`
+
+Bind shell commands to keys. Each `[[run]]` block is one command:
+
+```toml
+[[run]]
+keys = "<C-o>"
+cmd  = 'code "$@"'
+desc = "open in VS Code"
+
+[[run]]
+keys = "gz"
+cmd  = 'zip -r archive.zip "$@"'
+desc = "zip into archive.zip"
+
+[[run]]
+keys = ["gr", "<C-r>"]
+cmd  = 'open -R "$1"'
+desc = "reveal in Finder"
+```
+
+- The command runs with `sh -c` in the current folder.
+- The marked files (or the hovered one) are the arguments: `"$@"` is all of them, `"$1"` the first. Always quote them, since file names can contain spaces.
+- It runs in the background without a terminal: there's no input, and output isn't shown. If it fails, the status line shows the exit code and the last line of its error output.
+- `desc` is shown in the help (`?`) and in the which-key popup.
+- A `[[run]]` key takes priority over a default key, like `[keymap]`.
+
+## Where fm keeps its data
+
+| File | What it holds |
+|---|---|
+| `~/.config/fm/config.toml` | your settings |
+| `~/.local/share/fm/dirs.tsv` | folder history for `Z` |
+| `~/.local/share/fm/bookmarks.tsv` | bookmarks (`m` / `'`) |
+
+The data folder follows `$XDG_DATA_HOME` if it is set.

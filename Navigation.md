@@ -1,0 +1,91 @@
+# Navigation
+
+## Moving
+
+| Keys | What it does |
+|---|---|
+| `j` `k` | down / up (`5j`: five rows) |
+| `h` `l` | parent folder / into a folder (on a file, `l` opens it in its default app) |
+| `gg` `G` | first / last entry (`10gg` or `10G`: line 10) |
+| `Ctrl-d` `Ctrl-u` | half a page down / up |
+| `Ctrl-f` `Ctrl-b` | a page down / up |
+
+fm remembers where the cursor was in each folder, so going back into a folder puts you where you left off.
+
+## History
+
+Every folder change is recorded, like a browser:
+
+- `H`: back to the previous folder.
+- `L`: forward again.
+
+## Places
+
+| Keys | Goes to |
+|---|---|
+| `gh` | your home folder |
+| `gd` | Downloads |
+| `gD` | Desktop |
+| `g/` | `/` |
+| `:cd <path>` | any folder (`~` and relative paths work) |
+
+After `g`, a small popup lists what can follow.
+
+## Search in the folder: `/`
+
+Type `/` and part of a name. The cursor jumps to the first match as you type. `Enter` keeps it, `Esc` goes back to where you were. Then `n` / `N` find the next / previous match.
+
+The search ignores case unless you type a capital letter ("smart case").
+
+## Fuzzy find: `z`
+
+`z` searches every file and folder **below** the current folder, not only the visible ones.
+
+- Results start appearing at once while fm keeps scanning in the background. The count in the corner shows matches / scanned.
+- Letters don't need to be next to each other: `mnrs` finds `src/main.rs`. Matched letters are highlighted.
+- Files ignored by `.gitignore` are skipped, and so is the `.git` folder. Hidden files are included only when hidden files are shown (`.`).
+- `Enter` on a folder opens it. `Enter` on a file opens its folder with the cursor on the file.
+- If you press `Enter` before the scan has found anything, fm waits for the scan and then takes the best match.
+- The scan stops after 300,000 entries, so starting `z` from `/` stays responsive.
+
+Move through the results with `↓` / `↑`, `Ctrl-n` / `Ctrl-p`, `Ctrl-j` / `Ctrl-k` or `Tab`; close with `Esc`.
+
+## Jump to a recent folder: `Z`
+
+fm remembers every folder you visit and ranks them by **frecency**, the way [zoxide](https://github.com/ajeetdsouza/zoxide) does: each visit adds to a folder's score, and recent visits count much more (within the last hour ×4, the last day ×2, the last week ×½, older ×¼).
+
+Press `Z` to see the list, best first. Type to narrow it down; `Enter` goes there.
+
+Folders that no longer exist are dropped automatically. The history lives in `~/.local/share/fm/dirs.tsv` (or `$XDG_DATA_HOME/fm/`).
+
+## Bookmarks: `m` and `'`
+
+Bookmarks work like vim marks:
+
+- `m` then a letter (or digit) saves the current folder **and the entry under the cursor**. Setting an existing letter replaces it.
+- `'` then the letter goes back there, with the cursor on the same entry.
+- `''` goes back to the previous folder.
+
+After `m` or `'`, a popup lists your bookmarks. `:marks` shows the same list.
+
+Delete bookmarks with `:delmarks a b` (or `:delm a`), or all of them with `:delmarks!`.
+
+Bookmarks are saved in `~/.local/share/fm/bookmarks.tsv`, so they survive restarts.
+
+## Tabs
+
+Each tab has its own folder, cursor and history.
+
+| Keys | What it does |
+|---|---|
+| `t` | new tab in the current folder |
+| `gt` or `]` | next tab (`3gt`: tab 3) |
+| `gT` or `[` | previous tab |
+| `Ctrl-w` | close the tab |
+| `:tabnew <path>` | new tab at a folder |
+
+The tab bar appears above the panes when there is more than one tab. You can also click a tab.
+
+## Hidden files
+
+`.` shows or hides files whose names start with a dot. To show them by default, set `show_hidden = true` in the [[Configuration]].

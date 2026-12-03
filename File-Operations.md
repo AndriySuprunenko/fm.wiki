@@ -1,0 +1,74 @@
+# File Operations
+
+## Choosing what to act on
+
+Every operation acts on the **marked** entries, or on the entry under the cursor when nothing is marked.
+
+| Keys | What it does |
+|---|---|
+| `Space` | mark / unmark the entry and move down |
+| `v` | visual mode: move to select a range, then press an operation key (`y`, `x`, `d`, `D`, `r`…) |
+| `Ctrl-a` | mark everything in the folder |
+| `Esc` | leave visual mode, or clear the marks |
+
+Marks are kept by path, so you can mark files in several folders and act on them all at once.
+
+## Copy and move
+
+1. Press `y` (yank = copy) or `x` (cut = move) on the files you want.
+2. Go to the destination folder.
+3. Press `p` to paste.
+
+- If a name is already taken, the new copy gets a suffix: `photo.jpg` becomes `photo_1.jpg`.
+- `P` pastes and **overwrites** instead: the existing item is moved to the Trash first, so you can still get it back.
+- `Y` or `X` forgets what you yanked or cut.
+- fm refuses to paste a folder into itself.
+
+### Progress and cancelling
+
+Copies and moves run in the background, so you can keep working. The status line shows a progress bar with the size copied, the speed and the time left:
+
+```
+Copying 3 items…  [███████░░░ 73%]  4.3G / 5.9G · 410M/s · 4s
+```
+
+`Ctrl-c` cancels. Everything that already finished stays, and the item that was half-copied is removed, so you never end up with a broken partial file. For a move, the original stays where it was until it has been copied completely.
+
+Moving within the same disk is instant (a rename). Moving to another disk copies and then deletes the original.
+
+## Trash and delete
+
+| Keys | What it does |
+|---|---|
+| `d` | move to the Trash (asks first) |
+| `D` | delete permanently (asks first; this cannot be undone) |
+
+Both show the list of files and wait for `y`. Any other key cancels.
+
+## Create
+
+Press `a` and type a name.
+
+- `notes.txt` creates an empty file.
+- End the name with `/` to create a folder: `drafts/`.
+- Paths work: `src/new/mod.rs` creates the folders on the way.
+
+## Rename
+
+Press `r` to rename the entry under the cursor. The name is pre-filled with the cursor before the extension, so you can type a new name and keep `.jpg`.
+
+## Bulk rename
+
+Mark several files (or select them with `v`) and press `r`. fm opens all their names as text, one per line:
+
+- Edit the names on the right. The old names are shown on the left for reference.
+- Keep the same number of lines, in the same order.
+- `Ctrl-s` (or `⌘S`) applies, `Esc` cancels.
+
+You can use any text-editing tricks you like, for example your own editor's multi-cursor or search-and-replace. Set `editor` in the [[Configuration]] and fm opens the list in that editor instead; save and quit the editor to apply.
+
+fm checks the new names before touching anything: it refuses empty names, `..`, two files with the same new name, and names that already exist. Renames happen in two steps through temporary names, so swapping `a` and `b` works.
+
+## Shell commands
+
+You can bind your own shell commands to keys, for example "open in VS Code" or "zip these files". They run on the marked (or hovered) files. See [Shell commands](Configuration#shell-commands-run) in the configuration.

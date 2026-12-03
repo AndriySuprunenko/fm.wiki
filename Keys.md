@@ -1,0 +1,136 @@
+# Keys
+
+These are the default keys. Press `?` inside fm to see the list with your own changes applied.
+
+The **Config name** column is what you use in the `[keymap]` section of the config to change a key (see [[Configuration]]).
+
+Like vim, many keys take a count: `5j` moves down 5, `3gt` goes to tab 3, `10G` goes to line 10. After a prefix such as `g`, a popup lists what can follow.
+
+## Moving around
+
+| Keys | Action | Config name |
+|---|---|---|
+| `j` `<Down>` | move down | `down` |
+| `k` `<Up>` | move up | `up` |
+| `h` `<Left>` `<BS>` | parent folder | `leave` |
+| `l` `<Right>` `<CR>` | open folder / file | `enter` |
+| `gg` `<Home>` | first entry (N gg: line N) | `top` |
+| `G` `<End>` | last entry (N G: line N) | `bottom` |
+| `<C-d>` | half page down | `half_page_down` |
+| `<C-u>` | half page up | `half_page_up` |
+| `<C-f>` `<PageDown>` | page down | `page_down` |
+| `<C-b>` `<PageUp>` | page up | `page_up` |
+
+## History and places
+
+| Keys | Action | Config name |
+|---|---|---|
+| `H` | back in history | `back` |
+| `L` | forward in history | `forward` |
+| `gh` | go home | `go_home` |
+| `gd` | go to Downloads | `go_downloads` |
+| `gD` | go to Desktop | `go_desktop` |
+| `g/` | go to / | `go_root` |
+
+## Finding things
+
+| Keys | Action | Config name |
+|---|---|---|
+| `/` | search in folder | `search` |
+| `n` | next match | `search_next` |
+| `N` | previous match | `search_prev` |
+| `z` | fuzzy find files below this folder | `find` |
+| `Z` | jump to a frequent / recent folder | `jump` |
+| `m` | bookmark this place (then a letter) | `set_mark` |
+| `'` | go to bookmark (then a letter; ' = back) | `go_to_mark` |
+
+## Selecting
+
+| Keys | Action | Config name |
+|---|---|---|
+| `<Space>` | mark / unmark, move down | `toggle_mark` |
+| `v` | visual mode (v again keeps range) | `visual_mode` |
+| `<C-a>` | mark all | `select_all` |
+| `<Esc>` | cancel / clear marks | `escape` |
+
+## File operations
+
+| Keys | Action | Config name |
+|---|---|---|
+| `y` | yank (copy) marked / hovered | `yank` |
+| `x` | cut marked / hovered | `cut` |
+| `p` | paste here (clashes get _1) | `paste` |
+| `P` | paste, overwrite (old one → Trash) | `paste_overwrite` |
+| `Y` `X` | cancel yank / cut | `clear_clipboard` |
+| `d` | move to Trash | `trash` |
+| `D` | delete permanently | `delete` |
+| `a` | create (end with / for folder) | `create` |
+| `r` | rename (marked files: bulk rename) | `rename` |
+| `<C-c>` | cancel running copies / moves | `cancel_tasks` |
+
+## Tabs
+
+| Keys | Action | Config name |
+|---|---|---|
+| `t` | new tab here | `new_tab` |
+| `gt` `]` | next tab (N gt: tab N) | `next_tab` |
+| `gT` `[` | previous tab | `prev_tab` |
+| `<C-w>` | close tab | `close_tab` |
+
+## Preview
+
+| Keys | Action | Config name |
+|---|---|---|
+| `J` | scroll preview down | `preview_down` |
+| `K` | scroll preview up | `preview_up` |
+
+## Other
+
+| Keys | Action | Config name |
+|---|---|---|
+| `:` | command line | `command` |
+| `.` | show / hide hidden files | `toggle_hidden` |
+| `R` | reload | `reload` |
+| `?` | this help | `help` |
+| `q` | quit | `quit` |
+
+## In the fuzzy finder (`z` / `Z`)
+
+| Keys | Action |
+|---|---|
+| type | narrow the list |
+| `↓` `Ctrl-n` `Ctrl-j` `Tab` | next result |
+| `↑` `Ctrl-p` `Ctrl-k` | previous result |
+| `Ctrl-d` / `Ctrl-u` | half a page down / up |
+| `Enter` | go there (a folder is opened; a file is shown in its folder) |
+| `Esc` / `Ctrl-c` | close |
+
+## While typing in a prompt (`/`, `:`, rename, create)
+
+| Keys | Action |
+|---|---|
+| `Enter` / `Esc` | accept / cancel |
+| `←` `→` / `Ctrl-b` `Ctrl-f` | move the cursor |
+| `Home` `End` / `Ctrl-a` `Ctrl-e` | start / end of line |
+| `Backspace` / `Delete` `Ctrl-d` | delete before / after the cursor |
+| `Ctrl-w` / `Ctrl-u` / `Ctrl-k` | delete a word / to the start / to the end |
+
+Backspace on an empty `/` or `:` line closes it, like vim.
+
+## Commands
+
+Type `:` and then:
+
+| Command | What it does |
+|---|---|
+| `:cd <path>` | go to a folder (`~` works; no path = home) |
+| `:tabnew [path]` (`:tabe`) | open a new tab, here or at `path` |
+| `:tabclose` (`:tabc`) | close the tab |
+| `:hidden` | show / hide hidden files |
+| `:marks` | list bookmarks and pick one |
+| `:delmarks a b` (`:delm`) / `:delmarks!` | delete those bookmarks / all of them |
+| `:config` | open the config file (created from a template the first time) |
+| `:source` | reload the config now |
+| `:help` (`:h`) | show the key list |
+| `:N` | go to line N |
+| `:q` (`:quit`) | quit |
