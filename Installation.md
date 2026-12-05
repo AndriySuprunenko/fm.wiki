@@ -71,7 +71,7 @@ git pull
 cargo install --path .
 ```
 
-Close any open fm window first; a running window keeps the old version.
+Quit fm first (`Q`, `:q` or `⌘Q`); a running fm keeps the old version. `q` only closes the window and leaves fm running.
 
 ## Build the app and DMG yourself
 

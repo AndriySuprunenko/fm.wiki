@@ -12,10 +12,22 @@ Then open a new terminal.
 
 ## A change I made (or pulled) doesn't show up
 
-`cargo install` copies the program. Reinstall after every change, and close open fm windows first:
+`cargo install` copies the program. Reinstall after every change, and quit fm first (`Q` or `⌘Q`: `q` only closes the window, and fm keeps running):
 
 ```sh
 cargo install --path .
+```
+
+## I pressed `q` but fm is still in the Dock
+
+That's on purpose: in the app, `q` and the red close button only close the window, like most Mac apps. fm keeps running, so copies and moves go on, and clicking the Dock icon (or opening fm again) brings the window back where you left it. To quit, press `Q`, type `:q`, or press `⌘Q`.
+
+If you'd rather have `q` quit, swap the keys in the `[keymap]` section of the [[Configuration]]:
+
+```toml
+[keymap]
+quit = "q"
+close_window = "Q"
 ```
 
 ## My config change does nothing
