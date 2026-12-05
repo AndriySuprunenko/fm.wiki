@@ -28,8 +28,13 @@ Every folder change is recorded, like a browser:
 | `gD` | Desktop |
 | `g/` | `/` |
 | `:cd <path>` | any folder (`~` and relative paths work) |
+| `Ctrl-L` / `⌘L`, or click the path bar | type any path |
 
 After `g`, a small popup lists what can follow.
+
+### Typing a path
+
+Click the empty part of the path bar (or the current folder's name), or press `Ctrl-L` / `⌘L`. The bar turns into a text field holding the current path. Edit it and press `Enter`: a folder opens, and a file is shown selected in its folder. `Tab` completes a folder name; when several match it completes as far as they agree and lists them in the status bar. `~` and relative paths work, and `Esc` cancels. Clicking a folder name in the bar still goes straight there.
 
 ## Search in the folder: `/`
 

@@ -31,6 +31,7 @@ Like vim, many keys take a count: `5j` moves down 5, `3gt` goes to tab 3, `10G` 
 | `gd` | go to Downloads | `go_downloads` |
 | `gD` | go to Desktop | `go_desktop` |
 | `g/` | go to / | `go_root` |
+| `<C-l>` `<D-l>` (⌘L) | type a path in the path bar (Tab completes) | `edit_path` |
 
 ## Finding things
 
