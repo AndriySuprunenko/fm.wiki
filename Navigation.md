@@ -107,7 +107,7 @@ In the grid, `h` / `l` (and the arrow keys) move to the tile on the left or righ
 | `ok` | kind ("PNG image", "Rust source"…), then name |
 | `or` | reverse the current order |
 
-Pressing the same sort again also reverses it. In the columns view you can click a column title instead; an arrow shows the current order. Folders always stay above files, and the order applies to every folder and tab until you change it. `:sort size` (or `name`, `modified`, `kind`, `reverse`) does the same.
+Pressing the same sort again also reverses it. In the columns view you can click a column title instead; an arrow shows the current order. Folders always stay above files, and the order applies to every folder and tab until you change it. fm remembers it the next time it starts. `:sort size` (or `name`, `modified`, `kind`, `reverse`) does the same.
 
 ## Hidden files
 

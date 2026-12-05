@@ -132,5 +132,6 @@ desc = "reveal in Finder"
 | `~/.config/fm/config.toml` | your settings |
 | `~/.local/share/fm/dirs.tsv` | folder history for `Z` |
 | `~/.local/share/fm/bookmarks.tsv` | bookmarks (`m` / `'`) |
+| `~/.local/share/fm/sort` | the last sort order, e.g. `size reverse` |
 
 The data folder follows `$XDG_DATA_HOME` if it is set.
