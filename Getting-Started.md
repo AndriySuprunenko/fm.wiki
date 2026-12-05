@@ -22,7 +22,7 @@
 4. Press `z` and type a few letters of any file below this folder. `Enter` takes you there.
 5. Copy a file: put the cursor on it, press `y`, go to another folder, press `p`. Use `x` instead of `y` to move it.
 6. Press `?` to see every key. `Esc` closes the help.
-7. Press `q` to quit.
+7. Press `q` to close the window. fm keeps running in the background (in the app, like other Mac apps); click its Dock icon to bring it back. `Q`, `:q` or `⌘Q` quit.
 
 ## Next
 

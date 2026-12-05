@@ -103,7 +103,8 @@ Like vim, many keys take a count: `5j` moves down 5, `3gt` goes to tab 3, `10G` 
 | `or` | reverse the order | `sort_reverse` |
 | `R` | reload | `reload` |
 | `?` | this help | `help` |
-| `q` | quit | `quit` |
+| `q` | close the window; fm keeps running (click the Dock icon to bring it back). Outside fm.app this quits | `close_window` |
+| `Q` | quit | `quit` |
 
 ## In the fuzzy finder (`z` / `Z`)
 
