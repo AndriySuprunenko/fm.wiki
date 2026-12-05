@@ -38,15 +38,32 @@ The environment variable `FM_EDITOR` overrides `editor`. With neither set, `:con
 
 | Option | Default | What it does |
 |---|---|---|
-| `mode` | `"dark"` | `"dark"` or `"light"` for the whole window |
+| `mode` | `"dark"` | `"dark"` (ink blue), `"light"`, or `"classic"` (the original grey look) |
 | `syntax` | depends on mode | code colors in the preview, see [[Previews]] |
-| `dir` | blue | folders, path bar, normal-mode badge |
+| `dir` | periwinkle | folder names, normal-mode badge |
 | `link` | cyan | symlinks |
 | `mark` | amber | marked files, visual mode, fuzzy-match highlights, bookmark keys |
 | `yank` | green | yanked files, messages, progress bars |
 | `cut` | red | cut files, delete warnings |
 
 Colors are `"#rrggbb"` or `"#rgb"`. The defaults change with `mode` so they stay readable on a light background.
+
+### `[theme.icons]`
+
+Each row has a small icon colored by the kind of file. Change any of the colors:
+
+```toml
+[theme.icons]
+folder = "#8fa8ff"
+code = "#f0a35e"      # .rs .py .js .go .c .swift .sh, Makefile …
+text = "#c5cbe0"      # .md .txt .pdf .doc, README, LICENSE …
+image = "#d38be3"
+video = "#ec8585"
+audio = "#6fd3c9"
+archive = "#e6c66a"   # .zip .tar .gz .dmg .iso …
+data = "#8fd19e"      # .json .toml .yaml .csv .lock …
+other = "#7d849c"
+```
 
 ## `[keymap]`
 

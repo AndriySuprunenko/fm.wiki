@@ -2,7 +2,7 @@
 
 The right pane previews the entry under the cursor. Previews are built in the background, so moving quickly through a folder never blocks. Recent previews are cached.
 
-The header shows the name, size, modification date and permissions. `J` / `K` scroll the preview.
+The file name is above the preview. A **Details** card under it shows the type, size, pixel size (images), line count (text), item count (folders), modification date, permissions, link target and folder. `J` / `K` scroll the preview.
 
 ## What you see
 
