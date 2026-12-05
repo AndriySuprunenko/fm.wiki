@@ -28,6 +28,7 @@ If something is wrong, fm shows a warning in the status line and uses the defaul
 | `editor` | none | command for `:config` and bulk rename, e.g. `"kitty nvim"` or `"code --wait"` |
 | `ratios` | `[1, 4, 3]` | widths of the parent : current : preview panes |
 | `zoom` | `1.0` | UI scale, from `0.5` to `3.0` |
+| `view` | `"columns"` | How files are shown: `"columns"`, `"list"` or `"grid"`. `\` switches while fm runs |
 | `hide_window_decorations` | `"no"` | `"titlebar-only"` or `"yes"`, see [[Tiling Window Managers]] |
 
 **editor:** the file name is added at the end of the command. fm can't show a terminal itself, so a terminal editor needs a terminal around it: `"kitty nvim"`, `"alacritty -e nvim"`, `"wezterm start nvim"`. For bulk rename fm waits until the editor exits, so GUI editors need their "wait" flag: `"code --wait"`, `"zed --wait"`, `"subl -w"`.

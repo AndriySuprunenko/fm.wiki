@@ -86,6 +86,18 @@ Each tab has its own folder, cursor and history.
 
 The tab bar appears above the panes when there is more than one tab. You can also click a tab.
 
+## Views: `\`
+
+fm can show a folder three ways. Press `\` to go to the next one, type `:view list` (or `columns`, `grid`), or click the three buttons at the top right.
+
+| View | What you see |
+|---|---|
+| Columns (default) | the parent folder, the current one and the preview, like yazi or ranger |
+| List | one list with **Modified**, **Size** and **Kind** columns, and the preview |
+| Grid | tiles with big icons, and thumbnails for images, PDFs, videos and other files Quick Look can draw |
+
+In the grid, `h` / `l` (and the arrow keys) move to the tile on the left or right and `j` / `k` move a whole row; `Enter` opens and `Backspace` goes to the parent folder. Thumbnails are made in the background, the ones on screen first. To start in a different view, set `view` in the [[Configuration]].
+
 ## Hidden files
 
 `.` shows or hides files whose names start with a dot. To show them by default, set `show_hidden = true` in the [[Configuration]].
