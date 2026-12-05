@@ -26,8 +26,9 @@ If something is wrong, fm shows a warning in the status line and uses the defaul
 |---|---|---|
 | `show_hidden` | `false` | show files that start with a dot |
 | `editor` | none | command for `:config` and bulk rename, e.g. `"kitty nvim"` or `"code --wait"` |
-| `ratios` | `[1, 4, 3]` | widths of the parent : current : preview panes |
+| `ratios` | `[1, 4, 3]` | widths of the left (places or parent) : current : preview panes |
 | `zoom` | `1.0` | UI scale, from `0.5` to `3.0` |
+| `left_pane` | `"places"` | What the left pane shows: `"places"` (favorites, bookmarks and disks, in every view) or `"parent"` (the parent folder, columns view only) |
 | `view` | `"columns"` | How files are shown at first: `"columns"`, `"grid"` or `"split"`. Once you switch with `\`, fm remembers your choice and starts with that instead |
 | `hide_window_decorations` | `"no"` | `"titlebar-only"` or `"yes"`, see [[Tiling Window Managers]] |
 

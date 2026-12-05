@@ -19,7 +19,7 @@ Every folder change is recorded, like a browser:
 - `H`: back to the previous folder.
 - `L`: forward again.
 
-## Places
+## Going places
 
 | Keys | Goes to |
 |---|---|
@@ -29,8 +29,23 @@ Every folder change is recorded, like a browser:
 | `g/` | `/` |
 | `:cd <path>` | any folder (`~` and relative paths work) |
 | `Ctrl-L` / `⌘L`, or click the path bar | type any path |
+| `gp` | pick from the Places sidebar (below) |
 
 After `g`, a small popup lists what can follow.
+
+### The Places sidebar
+
+The left pane lists places, like Finder's sidebar:
+
+- **Favorites:** your home folder, Desktop, Documents, Downloads, iCloud Drive and Applications (the ones that exist).
+- **Bookmarks:** your `m` bookmarks, with their letters.
+- **Locations:** the startup disk and every disk that is plugged in or mounted (USB drives, external disks, disk images, network shares), with the space left on each.
+
+Click a place to go there. The place you're in is highlighted. Disks that can be ejected have an eject button; fm first moves any open folder on that disk to your home folder, so it doesn't keep the disk busy. The list notices disks coming and going within a couple of seconds.
+
+From the keyboard, `gp` moves the cursor into the list: `j` / `k` move, `Enter` or `l` goes there, `e` ejects a disk, `Esc` goes back.
+
+Prefer the parent folder there, like yazi? Set `left_pane = "parent"` in the [[Configuration]]. `h` always goes to the parent folder either way.
 
 ### Typing a path
 
@@ -125,6 +140,10 @@ The split view shows two folders side by side, the way two-pane file managers do
 | `or` | reverse the current order |
 
 Pressing the same sort again also reverses it. In the columns view you can click a column title instead; an arrow shows the current order. Folders always stay above files, and the order applies to every folder and tab until you change it. fm remembers it the next time it starts. `:sort size` (or `name`, `modified`, `kind`, `reverse`) does the same.
+
+## Staying up to date
+
+fm watches the folders on screen. When another app adds, deletes or changes files there (a download finishing, an editor saving), the list updates by itself within a moment. `R` still reloads by hand.
 
 ## Hidden files
 

@@ -24,6 +24,17 @@ Marks are kept by path, so you can mark files in several folders and act on them
 - `Y` or `X` forgets what you yanked or cut.
 - fm refuses to paste a folder into itself.
 
+### Drag and drop
+
+You can also drag files with the mouse:
+
+- Drag a file (or one of several marked files, to take them all) onto a folder, the other side of the [split view](Navigation#split-view), the parent pane or a place in the sidebar. The target is outlined, and a label says what will happen.
+- A drop **moves** the files; hold `⌥` while dropping to **copy** them.
+- Files dragged in from Finder or another app are **copied** to the folder under the pointer (or to the folder on screen).
+- Drops are ordinary copies and moves: they show progress, and `u` undoes them.
+
+Dragging files out of fm into other apps isn't supported yet.
+
 ### Progress and cancelling
 
 Copies and moves run in the background, so you can keep working. The status line shows a progress bar with the size copied, the speed and the time left:
