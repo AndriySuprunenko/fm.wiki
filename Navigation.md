@@ -95,7 +95,7 @@ fm can show a folder two ways. Press `\` to switch, type `:view grid` (or `colum
 | Columns (default) | the parent folder, the current one and the preview, like yazi or ranger. The current folder has **Modified**, **Size** and **Kind** columns: the date appears once the pane is about 500 points wide, the kind at about 720. Folders show how many items they hold (counted in the background) |
 | Grid | tiles with big icons, and thumbnails for images, PDFs, videos and other files Quick Look can draw |
 
-In the grid, `h` / `l` (and the arrow keys) move to the tile on the left or right and `j` / `k` move a whole row; `Enter` opens and `Backspace` goes to the parent folder. Thumbnails are made in the background, the ones on screen first. To start in a different view, set `view` in the [[Configuration]].
+In the grid, `h` / `l` (and the arrow keys) move to the tile on the left or right and `j` / `k` move a whole row; `Enter` opens and `Backspace` goes to the parent folder. Thumbnails are made in the background, the ones on screen first. fm remembers the view you last picked and starts with it; `view` in the [[Configuration]] is only the first-time default.
 
 ## Sorting: `o`
 

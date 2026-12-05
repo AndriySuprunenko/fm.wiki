@@ -28,7 +28,7 @@ If something is wrong, fm shows a warning in the status line and uses the defaul
 | `editor` | none | command for `:config` and bulk rename, e.g. `"kitty nvim"` or `"code --wait"` |
 | `ratios` | `[1, 4, 3]` | widths of the parent : current : preview panes |
 | `zoom` | `1.0` | UI scale, from `0.5` to `3.0` |
-| `view` | `"columns"` | How files are shown: `"columns"` or `"grid"`. `\` switches while fm runs |
+| `view` | `"columns"` | How files are shown at first: `"columns"` or `"grid"`. Once you switch with `\`, fm remembers your choice and starts with that instead |
 | `hide_window_decorations` | `"no"` | `"titlebar-only"` or `"yes"`, see [[Tiling Window Managers]] |
 
 **editor:** the file name is added at the end of the command. fm can't show a terminal itself, so a terminal editor needs a terminal around it: `"kitty nvim"`, `"alacritty -e nvim"`, `"wezterm start nvim"`. For bulk rename fm waits until the editor exits, so GUI editors need their "wait" flag: `"code --wait"`, `"zed --wait"`, `"subl -w"`.
@@ -133,5 +133,6 @@ desc = "reveal in Finder"
 | `~/.local/share/fm/dirs.tsv` | folder history for `Z` |
 | `~/.local/share/fm/bookmarks.tsv` | bookmarks (`m` / `'`) |
 | `~/.local/share/fm/sort` | the last sort order, e.g. `size reverse` |
+| `~/.local/share/fm/view` | the last view, `columns` or `grid` |
 
 The data folder follows `$XDG_DATA_HOME` if it is set.
