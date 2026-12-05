@@ -14,6 +14,18 @@ The file name is above the preview. A **Details** card under it shows the type, 
 | PDF, Office, fonts, video… (macOS) | a Quick Look thumbnail |
 | Other binary files | a hex dump of the first 1 KB |
 
+## Big preview: `Space`
+
+`Space` opens the preview over most of the window. While it is open:
+
+- `j` / `k` (and the other moving keys) go to the next / previous file, so you can flip through a folder of photos.
+- `J` / `K` scroll it.
+- `Space`, `Esc` or `q` close it. Any other command (`d`, `y`, `r` …) closes it and runs.
+
+## Archives
+
+Zip, tar, 7z, rar and similar files show their contents as a tree with sizes. See [Archives](File-Operations#archives) for extracting them.
+
 ## Quick Look (macOS)
 
 On macOS, fm asks Quick Look for thumbnails of these types:

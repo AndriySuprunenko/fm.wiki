@@ -6,7 +6,7 @@ Every operation acts on the **marked** entries, or on the entry under the cursor
 
 | Keys | What it does |
 |---|---|
-| `Space` | mark / unmark the entry and move down |
+| `Tab` | mark / unmark the entry and move down |
 | `v` | visual mode: move to select a range, then press an operation key (`y`, `x`, `d`, `D`, `r`…) |
 | `Ctrl-a` | mark everything in the folder |
 | `Esc` | leave visual mode, or clear the marks |
@@ -45,6 +45,21 @@ Moving within the same disk is instant (a rename). Moving to another disk copies
 
 Both show the list of files and wait for `y`. Any other key cancels.
 
+## Undo and redo
+
+`u` undoes the last file operation, `Ctrl-r` redoes it. A count works too: `3u` undoes three.
+
+| What you did | What undo does |
+|---|---|
+| Move to Trash (`d`) | puts the items back where they were |
+| Move (`x`, `p`), rename (`r`), bulk rename | moves them back to their old names and places |
+| Copy (`y`, `p`), create (`a`), extract (`E`) | moves the new items to the Trash |
+| Paste and overwrite (`P`) | removes the pasted item and puts the overwritten one back from the Trash |
+
+Undo never deletes anything permanently: what it removes goes to the Trash, so redo can bring it back. If something else has taken a name in the meantime, undo leaves that item alone and tells you. `:undolist` shows what can be undone and redone.
+
+Only `D` (permanent delete) can't be undone. The history is kept while fm runs and starts empty the next time.
+
 ## Create
 
 Press `a` and type a name.
@@ -68,6 +83,20 @@ Mark several files (or select them with `v`) and press `r`. fm opens all their n
 You can use any text-editing tricks you like, for example your own editor's multi-cursor or search-and-replace. Set `editor` in the [[Configuration]] and fm opens the list in that editor instead; save and quit the editor to apply.
 
 fm checks the new names before touching anything: it refuses empty names, `..`, two files with the same new name, and names that already exist. Renames happen in two steps through temporary names, so swapping `a` and `b` works.
+
+## Archives
+
+The preview of a zip, tar (`.tar.gz`, `.tgz`, `.tar.bz2`, `.tar.xz`, `.tar.zst`), 7z, rar, jar or iso file lists what is inside, as a tree with sizes. The details card shows how many files it holds and their unpacked size.
+
+`E` (or `:extract`) extracts the marked or hovered archives into the current folder:
+
+- If everything is inside one top-level folder (or it is a single file), that item lands here directly.
+- Otherwise a new folder named after the archive holds it all: `photos.zip` → `photos/`.
+- Nothing is overwritten: a taken name gets `_1`.
+
+`u` undoes an extraction (the extracted folder goes to the Trash).
+
+fm uses `bsdtar` (libarchive), which macOS ships as `tar`. On Linux, install `libarchive-tools` (Debian, Ubuntu) or `libarchive` (Arch, Fedora); without it only tar files work.
 
 ## Shell commands
 

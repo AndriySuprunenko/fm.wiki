@@ -48,7 +48,7 @@ Like vim, many keys take a count: `5j` moves down 5, `3gt` goes to tab 3, `10G` 
 
 | Keys | Action | Config name |
 |---|---|---|
-| `<Space>` | mark / unmark, move down | `toggle_mark` |
+| `<Tab>` | mark / unmark, move down | `toggle_mark` |
 | `v` | visual mode (v again keeps range) | `visual_mode` |
 | `<C-a>` | mark all | `select_all` |
 | `<Esc>` | cancel / clear marks | `escape` |
@@ -66,6 +66,9 @@ Like vim, many keys take a count: `5j` moves down 5, `3gt` goes to tab 3, `10G` 
 | `D` | delete permanently | `delete` |
 | `a` | create (end with / for folder) | `create` |
 | `r` | rename (marked files: bulk rename) | `rename` |
+| `u` | undo trash, move, rename, copy, create | `undo` |
+| `<C-r>` | redo | `redo` |
+| `E` | extract archive(s) here | `extract` |
 | `<C-c>` | cancel running copies / moves | `cancel_tasks` |
 
 ## Tabs
@@ -81,6 +84,7 @@ Like vim, many keys take a count: `5j` moves down 5, `3gt` goes to tab 3, `10G` 
 
 | Keys | Action | Config name |
 |---|---|---|
+| `<Space>` | big preview (Space / Esc closes, j k next) | `quick_look` |
 | `J` | scroll preview down | `preview_down` |
 | `K` | scroll preview up | `preview_up` |
 
@@ -129,6 +133,9 @@ Type `:` and then:
 | `:hidden` | show / hide hidden files |
 | `:marks` | list bookmarks and pick one |
 | `:delmarks a b` (`:delm`) / `:delmarks!` | delete those bookmarks / all of them |
+| `:undo` (`:u`) / `:redo` (`:red`) | undo / redo the last file operation |
+| `:undolist` (`:undol`) | show what can be undone and redone |
+| `:extract` | extract the marked or hovered archives here |
 | `:config` | open the config file (created from a template the first time) |
 | `:source` | reload the config now |
 | `:help` (`:h`) | show the key list |
