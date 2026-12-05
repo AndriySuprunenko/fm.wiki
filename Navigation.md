@@ -93,14 +93,26 @@ The tab bar appears above the panes when there is more than one tab. You can als
 
 ## Views: `\`
 
-fm can show a folder two ways. Press `\` to switch, type `:view grid` (or `columns`), or click the buttons at the top right.
+fm can show folders three ways. Press `\` to go through them, type `:view grid` (or `columns`, `split`), or click the buttons at the top right.
 
 | View | What you see |
 |---|---|
 | Columns (default) | the parent folder, the current one and the preview, like yazi or ranger. The current folder has **Modified**, **Size** and **Kind** columns: the date appears once the pane is about 500 points wide, the kind at about 720. Folders show how many items they hold (counted in the background) |
 | Grid | tiles with big icons, and thumbnails for images, PDFs, videos and other files Quick Look can draw |
+| Split | two folders side by side, with the same columns, for copying and moving between them (see below) |
 
 In the grid, `h` / `l` (and the arrow keys) move to the tile on the left or right and `j` / `k` move a whole row; `Enter` opens and `Backspace` goes to the parent folder. Thumbnails are made in the background, the ones on screen first. fm remembers the view you last picked and starts with it; `view` in the [[Configuration]] is only the first-time default.
+
+## Split view
+
+The split view shows two folders side by side, the way two-pane file managers do. The first time, both sides show the current folder.
+
+- The side with the cursor has an outlined title; every key acts on it. The other side keeps its own folder, history and cursor (outlined).
+- `w` moves the cursor to the other side. Clicking a file on the other side does too.
+- `C` copies the marked files (or the one under the cursor) into the other side's folder; `M` moves them. Both run in the background with progress, and `u` undoes them.
+- `y` / `x` and `p` also work across: yank on one side, `w`, paste on the other.
+- Tabs belong to the side with the cursor: `gt` changes that side's folder, the other side stays put.
+- The preview is hidden to make room; `Space` still opens the big preview.
 
 ## Sorting: `o`
 

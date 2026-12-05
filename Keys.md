@@ -95,7 +95,10 @@ Like vim, many keys take a count: `5j` moves down 5, `3gt` goes to tab 3, `10G` 
 |---|---|---|
 | `:` | command line | `command` |
 | `.` | show / hide hidden files | `toggle_hidden` |
-| `\` | switch view: columns or grid | `cycle_view` |
+| `\` | switch view: columns, grid or split | `cycle_view` |
+| `w` | split view: go to the other side | `switch_side` |
+| `C` | split view: copy marked / hovered to the other side | `copy_to_other` |
+| `M` | split view: move marked / hovered to the other side | `move_to_other` |
 | `on` | sort by name (again: reverse) | `sort_name` |
 | `om` | sort by date, newest first | `sort_modified` |
 | `os` | sort by size, largest first | `sort_size` |
@@ -144,7 +147,7 @@ Type `:` and then:
 | `:undo` (`:u`) / `:redo` (`:red`) | undo / redo the last file operation |
 | `:undolist` (`:undol`) | show what can be undone and redone |
 | `:extract` | extract the marked or hovered archives here |
-| `:view [columns\|grid]` | show files that way (no name = the other view) |
+| `:view [columns\|grid\|split]` | show files that way (no name = the next view) |
 | `:sort name\|modified\|size\|kind\|reverse` | sort the folder |
 | `:config` | open the config file (created from a template the first time) |
 | `:source` | reload the config now |
