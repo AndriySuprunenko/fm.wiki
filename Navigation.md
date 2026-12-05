@@ -88,12 +88,11 @@ The tab bar appears above the panes when there is more than one tab. You can als
 
 ## Views: `\`
 
-fm can show a folder three ways. Press `\` to go to the next one, type `:view list` (or `columns`, `grid`), or click the three buttons at the top right.
+fm can show a folder two ways. Press `\` to switch, type `:view grid` (or `columns`), or click the buttons at the top right.
 
 | View | What you see |
 |---|---|
-| Columns (default) | the parent folder, the current one and the preview, like yazi or ranger |
-| List | a full-width table with **Modified**, **Size** and **Kind** columns and no side panes (`Space` still opens the big preview) |
+| Columns (default) | the parent folder, the current one and the preview, like yazi or ranger. The current folder has **Modified**, **Size** and **Kind** columns: the date appears once the pane is about 500 points wide, the kind at about 720. Folders show how many items they hold (counted in the background) |
 | Grid | tiles with big icons, and thumbnails for images, PDFs, videos and other files Quick Look can draw |
 
 In the grid, `h` / `l` (and the arrow keys) move to the tile on the left or right and `j` / `k` move a whole row; `Enter` opens and `Backspace` goes to the parent folder. Thumbnails are made in the background, the ones on screen first. To start in a different view, set `view` in the [[Configuration]].
@@ -108,7 +107,7 @@ In the grid, `h` / `l` (and the arrow keys) move to the tile on the left or righ
 | `ok` | kind ("PNG image", "Rust source"…), then name |
 | `or` | reverse the current order |
 
-Pressing the same sort again also reverses it. In the list view you can click a column title instead; an arrow shows the current order. Folders always stay above files, and the order applies to every folder and tab until you change it. `:sort size` (or `name`, `modified`, `kind`, `reverse`) does the same.
+Pressing the same sort again also reverses it. In the columns view you can click a column title instead; an arrow shows the current order. Folders always stay above files, and the order applies to every folder and tab until you change it. `:sort size` (or `name`, `modified`, `kind`, `reverse`) does the same.
 
 ## Hidden files
 
