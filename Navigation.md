@@ -93,10 +93,22 @@ fm can show a folder three ways. Press `\` to go to the next one, type `:view li
 | View | What you see |
 |---|---|
 | Columns (default) | the parent folder, the current one and the preview, like yazi or ranger |
-| List | one list with **Modified**, **Size** and **Kind** columns, and the preview |
+| List | a full-width table with **Modified**, **Size** and **Kind** columns and no side panes (`Space` still opens the big preview) |
 | Grid | tiles with big icons, and thumbnails for images, PDFs, videos and other files Quick Look can draw |
 
 In the grid, `h` / `l` (and the arrow keys) move to the tile on the left or right and `j` / `k` move a whole row; `Enter` opens and `Backspace` goes to the parent folder. Thumbnails are made in the background, the ones on screen first. To start in a different view, set `view` in the [[Configuration]].
+
+## Sorting: `o`
+
+| Keys | Order |
+|---|---|
+| `on` | name, A → Z |
+| `om` | date modified, newest first |
+| `os` | size, largest first |
+| `ok` | kind ("PNG image", "Rust source"…), then name |
+| `or` | reverse the current order |
+
+Pressing the same sort again also reverses it. In the list view you can click a column title instead; an arrow shows the current order. Folders always stay above files, and the order applies to every folder and tab until you change it. `:sort size` (or `name`, `modified`, `kind`, `reverse`) does the same.
 
 ## Hidden files
 

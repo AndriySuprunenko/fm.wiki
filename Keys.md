@@ -95,6 +95,11 @@ Like vim, many keys take a count: `5j` moves down 5, `3gt` goes to tab 3, `10G` 
 | `:` | command line | `command` |
 | `.` | show / hide hidden files | `toggle_hidden` |
 | `\` | switch view: columns → list → grid | `cycle_view` |
+| `on` | sort by name (again: reverse) | `sort_name` |
+| `om` | sort by date, newest first | `sort_modified` |
+| `os` | sort by size, largest first | `sort_size` |
+| `ok` | sort by kind | `sort_kind` |
+| `or` | reverse the order | `sort_reverse` |
 | `R` | reload | `reload` |
 | `?` | this help | `help` |
 | `q` | quit | `quit` |
@@ -138,6 +143,7 @@ Type `:` and then:
 | `:undolist` (`:undol`) | show what can be undone and redone |
 | `:extract` | extract the marked or hovered archives here |
 | `:view [columns\|list\|grid]` | show files that way (no name = the next view) |
+| `:sort name\|modified\|size\|kind\|reverse` | sort the folder |
 | `:config` | open the config file (created from a template the first time) |
 | `:source` | reload the config now |
 | `:help` (`:h`) | show the key list |
