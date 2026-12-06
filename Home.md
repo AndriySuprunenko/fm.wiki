@@ -2,7 +2,7 @@
 
 fm is a keyboard-first file manager for the desktop, written in Rust. It looks like [yazi](https://github.com/sxyazi/yazi) (three panes: a sidebar with your places or the parent folder, the current folder, and a preview) and uses vim keys, but it is a regular GUI window, not a terminal app.
 
-![fm: Places sidebar, the current folder with Modified / Size / Kind columns, and a syntax-highlighted preview](https://raw.githubusercontent.com/AndriySuprunenko/fm/main/docs/screenshots/main.png)
+![fm: Places sidebar, the current folder with Modified / Size / Kind columns, and a syntax-highlighted preview](https://raw.githubusercontent.com/AndriySuprunenko/fm/master/docs/screenshots/main.png)
 
 ## Start here
 

@@ -6,7 +6,7 @@ The file name is above the preview. A **Details** card under it shows the type, 
 
 ## What you see
 
-![An image preview with the details card](https://raw.githubusercontent.com/AndriySuprunenko/fm/main/docs/screenshots/image.png)
+![An image preview with the details card](https://raw.githubusercontent.com/AndriySuprunenko/fm/master/docs/screenshots/image.png)
 
 | Entry | Preview |
 |---|---|
@@ -18,7 +18,7 @@ The file name is above the preview. A **Details** card under it shows the type, 
 
 ## Big preview: `Space`
 
-![The big preview over the window](https://raw.githubusercontent.com/AndriySuprunenko/fm/main/docs/screenshots/quicklook.png)
+![The big preview over the window](https://raw.githubusercontent.com/AndriySuprunenko/fm/master/docs/screenshots/quicklook.png)
 
 `Space` opens the preview over most of the window. While it is open:
 
@@ -28,7 +28,7 @@ The file name is above the preview. A **Details** card under it shows the type, 
 
 ## Archives
 
-![An archive's contents as a tree](https://raw.githubusercontent.com/AndriySuprunenko/fm/main/docs/screenshots/archive.png)
+![An archive's contents as a tree](https://raw.githubusercontent.com/AndriySuprunenko/fm/master/docs/screenshots/archive.png)
 
 Zip, tar, 7z, rar and similar files show their contents as a tree with sizes. See [Archives](File-Operations#archives) for extracting them.
 
