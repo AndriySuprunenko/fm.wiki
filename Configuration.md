@@ -47,6 +47,8 @@ The environment variable `FM_EDITOR` overrides `editor`. With neither set, `:con
 | `mark` | amber | marked files, visual mode, fuzzy-match highlights, bookmark keys |
 | `yank` | green | yanked files, messages, progress bars |
 | `cut` | red | cut files, delete warnings |
+| `opacity` | `1.0` | window background, from `0.2` (mostly see-through) to `1.0` (solid). Cards, popups and text stay solid |
+| `blur` | `0` | blur what's behind a see-through window, `0` to `64` (macOS). Try `opacity = 0.8` with `blur = 30` |
 
 Colors are `"#rrggbb"` or `"#rgb"`. The defaults change with `mode` so they stay readable on a light background.
 
@@ -125,6 +127,23 @@ desc = "reveal in Finder"
 - It runs in the background without a terminal: there's no input, and output isn't shown. If it fails, the status line shows the exit code and the last line of its error output.
 - `desc` is shown in the help (`?`) and in the which-key popup.
 - A `[[run]]` key takes priority over a default key, like `[keymap]`.
+
+## Opening files: `[open]`
+
+`Enter`, `l` and double-click open a file in the system's default app. `[open]` picks another program for some types:
+
+```toml
+[open]
+md = "Typora"                      # an app, by name
+"jpg,png,heic" = "Pixelmator Pro"  # several extensions at once
+video = "IINA"                     # a kind
+code = "kitty nvim"                # a command: the file goes at the end
+log = 'kitty less +G "$1"'         # or where "$1" / "$@" is
+```
+
+- **Keys** are extensions (`md`, or a comma-separated list) or kinds: `code`, `text`, `image`, `video`, `audio`, `archive`, `data`, `other` (the same kinds as `[theme.icons]`). An extension wins over a kind.
+- **Values** are an app's name, opened with `open -a` (anything in /Applications, ~/Applications or the system's apps), or a shell command, run with `sh -c` in the file's folder. Terminal programs need a terminal around them, as in `kitty nvim`.
+- Files not listed open in the default app as before.
 
 ## Where fm keeps its data
 
