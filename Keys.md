@@ -96,6 +96,7 @@ Like vim, many keys take a count: `5j` moves down 5, `3gt` goes to tab 3, `10G` 
 |---|---|---|
 | `:` | command line | `command` |
 | `.` | show / hide hidden files | `toggle_hidden` |
+| `Ctrl-s` | show / hide the sidebar | `toggle_sidebar` |
 | `\` | switch view: columns, grid or split | `cycle_view` |
 | `w` | split view: go to the other side | `switch_side` |
 | `C` | split view: copy marked / hovered to the other side | `copy_to_other` |

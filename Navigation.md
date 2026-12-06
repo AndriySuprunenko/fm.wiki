@@ -33,6 +33,10 @@ Every folder change is recorded, like a browser:
 
 After `g`, a small popup lists what can follow.
 
+### The toolbar
+
+The buttons left of the path bar show or hide the sidebar (`Ctrl-s`), go back and forward through the folders you visited (`H` / `L`), and go up to the enclosing folder (`h`). Back and forward are dimmed when there is nowhere to go.
+
 ### The Places sidebar
 
 The left pane lists places, like Finder's sidebar:
@@ -44,6 +48,8 @@ The left pane lists places, like Finder's sidebar:
 Click a place to go there. The place you're in is highlighted. Disks that can be ejected have an eject button; fm first moves any open folder on that disk to your home folder, so it doesn't keep the disk busy. The list notices disks coming and going within a couple of seconds.
 
 From the keyboard, `gp` moves the cursor into the list: `j` / `k` move, `Enter` or `l` goes there, `e` ejects a disk, `Esc` goes back.
+
+`Ctrl-s` or the sidebar button at the top left hides the left pane (and shows it again); fm remembers which you chose. `gp` shows it if it was hidden.
 
 Prefer the parent folder there, like yazi? Set `left_pane = "parent"` in the [[Configuration]]. `h` always goes to the parent folder either way.
 
