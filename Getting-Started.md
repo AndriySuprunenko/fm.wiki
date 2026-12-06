@@ -2,17 +2,23 @@
 
 ## The window
 
+![The fm window](https://raw.githubusercontent.com/AndriySuprunenko/fm/master/docs/screenshots/main.png)
+
 ```
-┌ / › Users › me › projects ─────────────── path bar (click a part to go there)
-│ parent      │ current folder        │ preview of the hovered entry
-│             │ ▸ the cursor          │
-└ NORMAL  name  size ─────────────── status line: mode, messages, tasks, 3/12
+┌ [▯] ← → ↑ │ ~ / projects / fm ─────────────────────────────── [⊞ ▥ ▯▯] ┐
+│ Favorites   │ Name           Modified   Size  Kind │ preview of the     │
+│ Bookmarks   │ ▸ the cursor                         │ hovered entry      │
+│ Locations   │                                      │ [details card]     │
+└ NORMAL  name  size ─────────────────── status line: mode, messages, 3/12 ┘
 ```
 
-- The **middle pane** is the folder you are in. The cursor is the highlighted row.
-- The **left pane** is the parent folder, with the current folder highlighted.
-- The **right pane** previews whatever the cursor is on: a folder's contents, a file's text, an image… (see [[Previews]]).
-- The **status line** shows the mode (`NORMAL`, `VISUAL`, `SEARCH`…), messages and errors, running copies, and your position (`3/12`).
+- The **toolbar** at the top left shows or hides the sidebar (`Ctrl-s`), goes back and forward through the folders you visited (`H` / `L`), and up to the enclosing folder (`h`).
+- The **path bar** shows where you are: click a part to go there, or the empty space to type a path (`Ctrl-L`).
+- The **view buttons** at the top right switch between the columns, grid and split views (`\`).
+- The **sidebar** lists your favorite folders, your `m` bookmarks and the disks that are plugged in (see [The Places sidebar](Navigation#the-places-sidebar)). With `left_pane = "parent"` it shows the parent folder instead, like yazi.
+- The **middle pane** is the folder you are in, with Modified, Size and Kind columns as it gets wider. The cursor is the highlighted row.
+- The **right pane** previews whatever the cursor is on: a folder's contents, a file's text with syntax colors, an image, an archive… with a details card below (see [[Previews]]).
+- The **status line** shows the mode (`NORMAL`, `VISUAL`, `SEARCH`…), messages and errors, running copies, your position (`3/12`) and the free disk space.
 
 ## Five minutes with fm
 
@@ -32,4 +38,10 @@
 
 ## The mouse
 
-You never need it, but it works: click a row to select it, double-click to open it, click a part of the path bar or a row in the parent pane to go there, click a tab to switch, and drag the borders between panes to resize them.
+You never need it, but it works:
+
+- Click a row to select it, double-click to open it.
+- Click a place in the sidebar, a part of the path bar or a column title (to sort by it).
+- Use the toolbar buttons, the view buttons and the tabs.
+- Drag files onto a folder or a place to move them (`⌥` copies), or out of the window to give copies to another app.
+- Drag the borders between panes to resize them.

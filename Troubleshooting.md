@@ -43,10 +43,43 @@ close_window = "Q"
 - Another action may have taken the key in your `[keymap]`; fm warns about duplicates.
 - If a key is the start of a longer sequence (like `g` for `gg`), fm waits for the next key. The which-key popup shows the options.
 
+## A warning says a key is "unreachable"
+
+For example: *`C` ("split view: copy …") makes `C-z` ("zip into archive.zip") unreachable*. fm reads `"C-z"` as three keys, `C` then `-` then `z`, and `C` alone already does something, so the longer sequence can never be typed. Special keys go in angle brackets:
+
+```toml
+[[run]]
+keys = "<C-z>"   # Ctrl-Z; "<D-z>" is ⌘Z
+```
+
+Or pick keys that don't start with a key that's already bound (see [Key names](Configuration#key-names)).
+
+## A file opens in the wrong app
+
+fm opens files with the system's default app, unless the `[open]` section of the [[Configuration]] names another program for that extension or kind:
+
+```toml
+[open]
+md = "Typora"
+video = "IINA"
+```
+
+An app's name must match its name in Applications. A command (like `kitty nvim`) that should run in a terminal needs the terminal in front of it.
+
+## Dragging files to another app doesn't work
+
+- Drag the files all the way out of fm's window (or over the other app's window). Inside fm a drag is fm's own: it moves files between folders.
+- The other app gets copies; the files stay where they are in fm.
+- Dragging out is macOS only.
+
 ## The editor doesn't open, or bulk rename applies nothing
 
 - A terminal editor needs a terminal around it: `editor = "kitty nvim"`, not `editor = "nvim"`.
 - GUI editors need their wait flag for bulk rename: `"code --wait"`, `"zed --wait"`, `"subl -w"`. Otherwise fm sees the editor exit at once and reads the list unchanged.
+
+## Every folder is sorted the same odd way (for example Z to A)
+
+Each folder keeps its own sort order, and folders you never sorted use the default one. Sort any folder the way you want most folders to be, then run `:sort default` to make that the default. See [Sorting](Navigation#sorting-o).
 
 ## A preview shows a hex dump or nothing
 

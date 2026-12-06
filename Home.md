@@ -12,15 +12,15 @@ fm is a keyboard-first file manager for the desktop, written in Rust. It looks l
 
 ## Guides
 
-- [[Navigation]]: moving around, history, tabs, search, fuzzy find, jump and bookmarks.
-- [[File Operations]]: selecting, copy / move with progress, Trash, delete, create, rename and bulk rename.
+- [[Navigation]]: moving around, the toolbar and Places sidebar, history, tabs, search, fuzzy find, jump, bookmarks, the grid and split views, and sorting.
+- [[File Operations]]: selecting, copy / move with progress, drag and drop (also to and from other apps), Trash, delete, undo, create, rename, bulk rename and archives.
 - [[Previews]]: what the preview pane can show.
-- [[Configuration]]: the config file, keymap, theme and shell commands.
+- [[Configuration]]: the config file, keymap, theme (including a see-through, blurred window), which app opens which files, and shell commands.
 - [[Tiling Window Managers]]: hide the title bar and keep the layout when tiled.
 - [[Troubleshooting]]
 
 ## Status
 
-fm is developed and tested on macOS. Trash, Quick Look previews and opening files with the default app are macOS-specific today. It may build on Linux and Windows, but that is untested.
+fm is developed and tested on macOS. Trash, Quick Look previews, the blurred window, dragging files out to other apps and opening files with the default app are macOS-specific today. It may build on Linux and Windows, but that is untested.
 
 The source is at [github.com/AndriySuprunenko/fm](https://github.com/AndriySuprunenko/fm) under the MIT license.

@@ -63,7 +63,9 @@ type fm
 
 ## Update
 
-`cargo install` copies the program, so it doesn't change when the source changes. After pulling new code:
+**The app:** download the newest DMG from [Releases](https://github.com/AndriySuprunenko/fm/releases) and drag **fm** onto **Applications** again, replacing the old one. Quit fm first with `Q` (`q` only closes the window). Your config, bookmarks and history are kept. The changes in each version are in the [changelog](https://github.com/AndriySuprunenko/fm/blob/master/CHANGELOG.md).
+
+**From source:** `cargo install` copies the program, so it doesn't change when the source changes. After pulling new code:
 
 ```sh
 cd fm
@@ -94,7 +96,7 @@ scripts/make-dmg.sh --publish   # …and upload the DMG to a GitHub pre-release
 ```sh
 rm -rf /Applications/fm.app             # the app, if you installed it
 cargo uninstall fm                      # the terminal command, if you built it
-rm -rf ~/.config/fm ~/.local/share/fm   # optional: config, bookmarks and folder history
+rm -rf ~/.config/fm ~/.local/share/fm   # optional: config, bookmarks, folder history, sort orders
 ```
 
 Remove the alias line from `~/.zshrc` too if you added it.
