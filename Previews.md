@@ -11,7 +11,7 @@ The file name is above the preview. A **Details** card under it shows the type, 
 | Entry | Preview |
 |---|---|
 | Folder | its contents |
-| Text and code | the first 300 lines (up to 64 KB), with syntax highlighting chosen by file type |
+| Text and code | the first 300 lines (up to 64 KB), with syntax highlighting chosen by file type: the same languages as [bat](https://github.com/sharkdp/bat), including config files (TOML, INI, `.conf`, `.env`, plists) and dotfiles like `.zshrc` |
 | Images | PNG, JPEG, GIF, WebP, BMP, ICO, TIFF, shown scaled to fit |
 | PDF, Office, fonts, video… (macOS) | a Quick Look thumbnail |
 | Other binary files | a hex dump of the first 1 KB |
