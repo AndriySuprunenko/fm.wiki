@@ -150,7 +150,8 @@ Type `:` and then:
 | `:undolist` (`:undol`) | show what can be undone and redone |
 | `:extract` | extract the marked or hovered archives here |
 | `:view [columns\|grid\|split]` | show files that way (no name = the next view) |
-| `:sort name\|modified\|size\|kind\|reverse` | sort the folder |
+| `:sort name\|modified\|size\|kind\|reverse` | sort this folder |
+| `:sort default` | use this folder's order for every folder not sorted on its own |
 | `:config` | open the config file (created from a template the first time) |
 | `:source` | reload the config now |
 | `:help` (`:h`) | show the key list |

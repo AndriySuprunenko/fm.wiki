@@ -145,7 +145,9 @@ The split view shows two folders side by side, the way two-pane file managers do
 | `ok` | kind ("PNG image", "Rust source"…), then name |
 | `or` | reverse the current order |
 
-Pressing the same sort again also reverses it. In the columns view you can click a column title instead; an arrow shows the current order. Folders always stay above files, and the order applies to every folder and tab until you change it. fm remembers it the next time it starts. `:sort size` (or `name`, `modified`, `kind`, `reverse`) does the same.
+Pressing the same sort again also reverses it. In the columns view you can click a column title instead; an arrow shows the current order. Folders always stay above files.
+
+Each folder keeps its own order, like in Finder: sorting Downloads by date doesn't change how your projects are sorted, and fm remembers it between runs. Folders you never sorted use the default order, by name. `:sort default` makes the current folder's order the default for all of them. `:sort size` (or `name`, `modified`, `kind`, `reverse`) sorts like the keys.
 
 ## Staying up to date
 

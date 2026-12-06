@@ -152,7 +152,8 @@ log = 'kitty less +G "$1"'         # or where "$1" / "$@" is
 | `~/.config/fm/config.toml` | your settings |
 | `~/.local/share/fm/dirs.tsv` | folder history for `Z` |
 | `~/.local/share/fm/bookmarks.tsv` | bookmarks (`m` / `'`) |
-| `~/.local/share/fm/sort` | the last sort order, e.g. `size reverse` |
+| `~/.local/share/fm/sort` | the default sort order (`:sort default`), e.g. `size reverse` |
+| `~/.local/share/fm/sorts.tsv` | folders with their own sort order |
 | `~/.local/share/fm/view` | the last view: `columns`, `grid` or `split` |
 
 The data folder follows `$XDG_DATA_HOME` if it is set.
