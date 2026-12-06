@@ -147,4 +147,4 @@ fm watches the folders on screen. When another app adds, deletes or changes file
 
 ## Hidden files
 
-`.` shows or hides files whose names start with a dot. To show them by default, set `show_hidden = true` in the [[Configuration]].
+`.` shows or hides hidden files. fm hides what Finder hides: names that start with a dot, files with the hidden flag (`chflags hidden`, or the hidden attribute Windows sets on USB drives), and Windows system files such as `$RECYCLE.BIN`, `System Volume Information`, `desktop.ini` and `Thumbs.db`. To show them by default, set `show_hidden = true` in the [[Configuration]].
