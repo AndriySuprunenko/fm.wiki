@@ -35,7 +35,7 @@ You can also drag files with the mouse:
 - Files dragged in from Finder or another app are **copied** to the folder under the pointer (or to the folder on screen).
 - Drops are ordinary copies and moves: they show progress, and `u` undoes them.
 
-Dragging files out of fm into other apps isn't supported yet.
+- **Out to other apps** (macOS): drag files out of fm's window, or over another app's window, and drop them on Finder, the Desktop, Mail, a browser's upload box, an editor… The other app gets **copies**; nothing is moved out of fm's folder.
 
 ### Progress and cancelling
 
