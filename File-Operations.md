@@ -2,6 +2,8 @@
 
 ## Choosing what to act on
 
+![Visual mode: a range of files selected](https://raw.githubusercontent.com/AndriySuprunenko/fm/main/docs/screenshots/select.png)
+
 Every operation acts on the **marked** entries, or on the entry under the cursor when nothing is marked.
 
 | Keys | What it does |

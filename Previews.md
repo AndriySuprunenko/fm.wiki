@@ -6,6 +6,8 @@ The file name is above the preview. A **Details** card under it shows the type, 
 
 ## What you see
 
+![An image preview with the details card](https://raw.githubusercontent.com/AndriySuprunenko/fm/main/docs/screenshots/image.png)
+
 | Entry | Preview |
 |---|---|
 | Folder | its contents |
@@ -16,6 +18,8 @@ The file name is above the preview. A **Details** card under it shows the type, 
 
 ## Big preview: `Space`
 
+![The big preview over the window](https://raw.githubusercontent.com/AndriySuprunenko/fm/main/docs/screenshots/quicklook.png)
+
 `Space` opens the preview over most of the window. While it is open:
 
 - `j` / `k` (and the other moving keys) go to the next / previous file, so you can flip through a folder of photos.
@@ -23,6 +27,8 @@ The file name is above the preview. A **Details** card under it shows the type, 
 - `Space`, `Esc` or `q` close it. Any other command (`d`, `y`, `r` …) closes it and runs.
 
 ## Archives
+
+![An archive's contents as a tree](https://raw.githubusercontent.com/AndriySuprunenko/fm/main/docs/screenshots/archive.png)
 
 Zip, tar, 7z, rar and similar files show their contents as a tree with sizes. See [Archives](File-Operations#archives) for extracting them.
 

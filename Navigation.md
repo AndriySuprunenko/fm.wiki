@@ -39,6 +39,8 @@ The buttons left of the path bar show or hide the sidebar (`Ctrl-s`), go back an
 
 ### The Places sidebar
 
+![The Places sidebar: favorites, bookmarks with their letters, and disks with free space](https://raw.githubusercontent.com/AndriySuprunenko/fm/main/docs/screenshots/places.png)
+
 The left pane lists places, like Finder's sidebar:
 
 - **Favorites:** your home folder, Desktop, Documents, Downloads, iCloud Drive and Applications (the ones that exist).
@@ -55,6 +57,8 @@ Prefer the parent folder there, like yazi? Set `left_pane = "parent"` in the [[C
 
 ### Typing a path
 
+![Typing a path in the path bar; Tab completes folder names](https://raw.githubusercontent.com/AndriySuprunenko/fm/main/docs/screenshots/goto.png)
+
 Click the empty part of the path bar (or the current folder's name), or press `Ctrl-L` / `⌘L`. The bar turns into a text field holding the current path. Edit it and press `Enter`: a folder opens, and a file is shown selected in its folder. `Tab` completes a folder name; when several match it completes as far as they agree and lists them in the status bar. `~` and relative paths work, and `Esc` cancels. Clicking a folder name in the bar still goes straight there.
 
 ## Search in the folder: `/`
@@ -64,6 +68,8 @@ Type `/` and part of a name. The cursor jumps to the first match as you type. `E
 The search ignores case unless you type a capital letter ("smart case").
 
 ## Fuzzy find: `z`
+
+![Fuzzy find with the matched letters highlighted](https://raw.githubusercontent.com/AndriySuprunenko/fm/main/docs/screenshots/find.png)
 
 `z` searches every file and folder **below** the current folder, not only the visible ones.
 
@@ -78,6 +84,8 @@ Move through the results with `↓` / `↑`, `Ctrl-n` / `Ctrl-p`, `Ctrl-j` / `Ct
 
 ## Jump to a recent folder: `Z`
 
+![Jump: recent folders ranked by frecency](https://raw.githubusercontent.com/AndriySuprunenko/fm/main/docs/screenshots/jump.png)
+
 fm remembers every folder you visit and ranks them by **frecency**, the way [zoxide](https://github.com/ajeetdsouza/zoxide) does: each visit adds to a folder's score, and recent visits count much more (within the last hour ×4, the last day ×2, the last week ×½, older ×¼).
 
 Press `Z` to see the list, best first. Type to narrow it down; `Enter` goes there.
@@ -85,6 +93,8 @@ Press `Z` to see the list, best first. Type to narrow it down; `Enter` goes ther
 Folders that no longer exist are dropped automatically. The history lives in `~/.local/share/fm/dirs.tsv` (or `$XDG_DATA_HOME/fm/`).
 
 ## Bookmarks: `m` and `'`
+
+![The bookmarks popup: folder plus the file under the cursor](https://raw.githubusercontent.com/AndriySuprunenko/fm/main/docs/screenshots/marks.png)
 
 Bookmarks work like vim marks:
 
@@ -114,6 +124,8 @@ The tab bar appears above the panes when there is more than one tab. You can als
 
 ## Views: `\`
 
+![The grid view with image thumbnails](https://raw.githubusercontent.com/AndriySuprunenko/fm/main/docs/screenshots/grid.png)
+
 fm can show folders three ways. Press `\` to go through them, type `:view grid` (or `columns`, `split`), or click the buttons at the top right.
 
 | View | What you see |
@@ -125,6 +137,8 @@ fm can show folders three ways. Press `\` to go through them, type `:view grid` 
 In the grid, `h` / `l` (and the arrow keys) move to the tile on the left or right and `j` / `k` move a whole row; `Enter` opens and `Backspace` goes to the parent folder. Thumbnails are made in the background, the ones on screen first. fm remembers the view you last picked and starts with it; `view` in the [[Configuration]] is only the first-time default.
 
 ## Split view
+
+![Split view: two folders side by side](https://raw.githubusercontent.com/AndriySuprunenko/fm/main/docs/screenshots/split.png)
 
 The split view shows two folders side by side, the way two-pane file managers do. The first time, both sides show the current folder.
 
