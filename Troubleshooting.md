@@ -66,6 +66,12 @@ video = "IINA"
 
 An app's name must match its name in Applications. A command (like `kitty nvim`) that should run in a terminal needs the terminal in front of it.
 
+Since 0.4.0, Word, Excel and PowerPoint files open in Microsoft Office when it's installed, and archives are unpacked in fm instead of opening Archive Utility. An `[open]` entry for the extension changes either, for example `docx = "Pages"` or `zip = "The Unarchiver"`.
+
+## The theme changed but code previews kept their old colors
+
+`theme.syntax` in the config wins over the theme preset. Remove it, or pick **Same as theme** under **Code previews** in Settings (`⌘,`). Picking a theme in Settings does this for you.
+
 ## Dragging files to another app doesn't work
 
 - Drag the files all the way out of fm's window (or over the other app's window). Inside fm a drag is fm's own: it moves files between folders.

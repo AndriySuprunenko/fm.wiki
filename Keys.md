@@ -71,6 +71,8 @@ Like vim, many keys take a count: `5j` moves down 5, `3gt` goes to tab 3, `10G` 
 | `u` | undo trash, move, rename, copy, create | `undo` |
 | `<C-r>` | redo | `redo` |
 | `E` | extract archive(s) here | `extract` |
+| `gz` | compress into `<name>.zip` (several: `Archive.zip`) | `compress` |
+| (none) | set the image as desktop picture (also `:wallpaper`) | `set_wallpaper` |
 | `<C-c>` | cancel running copies / moves | `cancel_tasks` |
 
 ## Tabs
@@ -107,7 +109,8 @@ Like vim, many keys take a count: `5j` moves down 5, `3gt` goes to tab 3, `10G` 
 | `ok` | sort by kind | `sort_kind` |
 | `or` | reverse the order | `sort_reverse` |
 | `R` | reload | `reload` |
-| `?` | this help | `help` |
+| `?` | this help; `j` / `k`, `Ctrl-d` / `Ctrl-u`, `gg` / `G` scroll it | `help` |
+| `⌘,` | the Settings window | (fixed) |
 | `q` | close the window; fm keeps running (click the Dock icon to bring it back). Outside fm.app this quits | `close_window` |
 | `Q` | quit | `quit` |
 
@@ -149,6 +152,9 @@ Type `:` and then:
 | `:undo` (`:u`) / `:redo` (`:red`) | undo / redo the last file operation |
 | `:undolist` (`:undol`) | show what can be undone and redone |
 | `:extract` | extract the marked or hovered archives here |
+| `:zip` (`:compress`) | zip the marked or hovered items into `<name>.zip` |
+| `:wallpaper` | set the hovered image as desktop picture |
+| `:settings` | open the Settings window (also `⌘,`) |
 | `:view [columns\|grid\|split]` | show files that way (no name = the next view) |
 | `:sort name\|modified\|size\|kind\|reverse` | sort this folder |
 | `:sort default` | use this folder's order for every folder not sorted on its own |

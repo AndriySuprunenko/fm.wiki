@@ -14,6 +14,14 @@ Every setting is optional. With no file, fm uses the defaults.
 
 Type `:config` in fm. The first time, it creates the file from a template that lists **every option and every default key**, all commented out, and opens it in your editor. To change something, remove the `# ` in front of that line and edit the value.
 
+### Or use the Settings window
+
+Press `⌘,` (or type `:settings`, or click the gear at the right end of the path bar). Its tabs cover most of the file: **General**, **Appearance** (theme, code colors, opacity, blur, every color), **Open with**, **Commands** (`[[run]]`) and **Keys**. A change is saved as soon as you let go of a slider or leave a field, and applies right away. fm edits the file in place, so your comments and the commented-out template lines stay. **Edit file…** opens the file itself.
+
+![The Settings window, Appearance tab](https://raw.githubusercontent.com/AndriySuprunenko/fm/master/docs/screenshots/settings.jpg)
+
+`j` / `k`, `Ctrl-d` / `Ctrl-u` and `gg` / `G` scroll the window when you aren't typing in a field; `Esc` closes it.
+
 ### Applying changes
 
 Save the file. fm notices within a second and applies the change, with no restart. `:source` reloads it immediately. (The one exception is `hide_window_decorations`, which applies when fm starts.)
@@ -40,8 +48,8 @@ The environment variable `FM_EDITOR` overrides `editor`. With neither set, `:con
 
 | Option | Default | What it does |
 |---|---|---|
-| `mode` | `"dark"` | `"dark"` (ink blue), `"light"`, or `"classic"` (the original grey look) |
-| `syntax` | depends on mode | code colors in the preview, see [[Previews]] |
+| `mode` | `"dark"` | a theme preset, see below |
+| `syntax` | the theme's | code colors in the preview, see [[Previews]] |
 | `dir` | periwinkle | folder names, normal-mode badge |
 | `link` | cyan | symlinks |
 | `mark` | amber | marked files, visual mode, fuzzy-match highlights, bookmark keys |
@@ -50,7 +58,37 @@ The environment variable `FM_EDITOR` overrides `editor`. With neither set, `:con
 | `opacity` | `1.0` | window background, from `0.2` (mostly see-through) to `1.0` (solid). Cards, popups and text stay solid |
 | `blur` | `0` | blur what's behind a see-through window, `0` to `64` (macOS). Try `opacity = 0.8` with `blur = 30` |
 
-Colors are `"#rrggbb"` or `"#rgb"`. The defaults change with `mode` so they stay readable on a light background.
+Colors are `"#rrggbb"` or `"#rgb"`. The defaults come from the theme, so they always fit its background.
+
+### Theme presets
+
+A preset sets everything that has a color: the window, the accents above, the file-type icons and the code preview. Anything you set yourself in `[theme]` wins over the preset.
+
+| `mode` | Look |
+|---|---|
+| `dark` | fm's ink blue (the default) |
+| `light` | fm's light theme |
+| `classic` | the original grey look |
+| `tokyo-night` | Tokyo Night |
+| `catppuccin-mocha`, `catppuccin-macchiato` | Catppuccin, dark |
+| `catppuccin-latte` | Catppuccin, light |
+| `kanagawa` | Kanagawa |
+| `rose-pine` | Rosé Pine |
+| `rose-pine-dawn` | Rosé Pine Dawn, light |
+| `gruvbox-dark`, `gruvbox-light` | Gruvbox |
+| `nord` | Nord |
+| `dracula` | Dracula |
+| `one-dark` | One Dark |
+| `solarized-dark`, `solarized-light` | Solarized |
+
+```toml
+[theme]
+mode = "kanagawa"
+```
+
+![Every theme preset](https://raw.githubusercontent.com/AndriySuprunenko/fm/master/docs/screenshots/themes.jpg)
+
+Picking a theme in the Settings window also sets the code previews back to the theme's own, so they match. If you set `syntax` by hand, it stays until you change it.
 
 ### `[theme.icons]`
 
@@ -112,9 +150,9 @@ cmd  = 'code "$@"'
 desc = "open in VS Code"
 
 [[run]]
-keys = "gz"
-cmd  = 'zip -r archive.zip "$@"'
-desc = "zip into archive.zip"
+keys = "gm"
+cmd  = 'open -a Mail "$@"'
+desc = "attach to a new email"
 
 [[run]]
 keys = ["gr", "<C-r>"]
@@ -144,7 +182,11 @@ log = 'kitty less +G "$1"'         # or where "$1" / "$@" is
 
 - **Keys** are extensions (`md`, or a comma-separated list) or kinds: `code`, `text`, `image`, `video`, `audio`, `archive`, `data`, `other` (the same kinds as `[theme.icons]`). An extension wins over a kind.
 - **Values** are an app's name, opened with `open -a` (anything in /Applications, ~/Applications or the system's apps), or a shell command, run with `sh -c` in the file's folder. Terminal programs need a terminal around them, as in `kitty nvim`.
-- Files not listed open in the default app as before.
+- Files not listed open in the default app as before, with two exceptions:
+  - **Office files** (`doc`/`docx`, `xls`/`xlsx`, `ppt`/`pptx` and their relatives) open in Microsoft Word, Excel or PowerPoint when it's installed, since macOS often picks Pages or TextEdit.
+  - **Archives** (zip, tar.gz and other tar files, 7z, rar) are unpacked right in fm, like `E`. Installers (`.pkg`), disk images (`.iso`), `.jar` and comic books (`.cbz`) still open in their apps.
+
+  An `[open]` entry for the extension overrides both, for example `zip = "The Unarchiver"`.
 
 ## Where fm keeps its data
 

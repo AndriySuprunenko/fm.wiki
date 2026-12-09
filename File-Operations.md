@@ -107,10 +107,30 @@ The preview of a zip, tar (`.tar.gz`, `.tgz`, `.tar.bz2`, `.tar.xz`, `.tar.zst`)
 - Otherwise a new folder named after the archive holds it all: `photos.zip` → `photos/`.
 - Nothing is overwritten: a taken name gets `_1`.
 
+Opening an archive (`Enter`, `l` or a double-click) does the same for that one archive, instead of handing it to Archive Utility (which unpacks it and jumps to Finder). Installers, disk images, `.jar` files and comic books still open in their own apps; see [Opening files](Configuration#opening-files-open).
+
 `u` undoes an extraction (the extracted folder goes to the Trash).
+
+### Compress
+
+`gz` (or `:zip`, or **Compress** in the right-click menu) zips the marked or hovered items into the current folder:
+
+- One item is named after itself: the folder `photos` becomes `photos.zip`, `notes.txt` becomes `notes.txt.zip`.
+- Several items become `Archive.zip`, like Finder.
+- A taken name gets `_1`: `photos_1.zip`.
+
+The zip holds `photos/…`, not the whole path, and leaves out `.DS_Store` files. The cursor lands on it, and `u` removes it again.
 
 fm uses `bsdtar` (libarchive), which macOS ships as `tar`. On Linux, install `libarchive-tools` (Debian, Ubuntu) or `libarchive` (Arch, Fedora); without it only tar files work.
 
+## The right-click menu
+
+Right-click a file or folder for **Open**, **Quick Look**, **Rename…**, **Copy**, **Cut**, **Compress**, **Copy Path**, **Reveal in Finder** and **Move to Trash**. The cursor moves to what you clicked; if it is marked, the menu acts on all the marked files, like the keys do.
+
+### Set as desktop picture
+
+Images also get **Set as Desktop Picture**, which sets it on every screen, like Finder. From the keyboard, type `:wallpaper`, or give the `set_wallpaper` action a key in `[keymap]` (or Settings → Keys).
+
 ## Shell commands
 
-You can bind your own shell commands to keys, for example "open in VS Code" or "zip these files". They run on the marked (or hovered) files. See [Shell commands](Configuration#shell-commands-run) in the configuration.
+You can bind your own shell commands to keys, for example "open in VS Code" or "attach to an email". They run on the marked (or hovered) files. See [Shell commands](Configuration#shell-commands-run) in the configuration.

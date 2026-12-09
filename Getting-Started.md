@@ -14,7 +14,7 @@
 
 - The **toolbar** at the top left shows or hides the sidebar (`Ctrl-s`), goes back and forward through the folders you visited (`H` / `L`), and up to the enclosing folder (`h`).
 - The **path bar** shows where you are: click a part to go there, or the empty space to type a path (`Ctrl-L`).
-- The **view buttons** at the top right switch between the columns, grid and split views (`\`).
+- The **view buttons** at the top right switch between the columns, grid and split views (`\`). The **gear** next to them opens Settings (`⌘,`).
 - The **sidebar** lists your favorite folders, your `m` bookmarks and the disks that are plugged in (see [The Places sidebar](Navigation#the-places-sidebar)). With `left_pane = "parent"` it shows the parent folder instead, like yazi.
 - The **middle pane** is the folder you are in, with Modified, Size and Kind columns as it gets wider. The cursor is the highlighted row.
 - The **right pane** previews whatever the cursor is on: a folder's contents, a file's text with syntax colors, an image, an archive… with a details card below (see [[Previews]]).
@@ -34,13 +34,13 @@
 
 - Learn the faster ways to get around in [[Navigation]]: history, tabs, `Z` jump, and bookmarks.
 - Mark several files and work on them all at once: [[File Operations]].
-- Make fm yours: [[Configuration]].
+- Make fm yours: pick a [theme preset](Configuration#theme-presets) in Settings (`⌘,`), or see [[Configuration]].
 
 ## The mouse
 
 You never need it, but it works:
 
-- Click a row to select it, double-click to open it.
+- Click a row to select it, double-click to open it, right-click for a menu (open, rename, compress, copy path, set as desktop picture …).
 - Click a place in the sidebar, a part of the path bar or a column title (to sort by it).
 - Use the toolbar buttons, the view buttons and the tabs.
 - Drag files onto a folder or a place to move them (`⌥` copies), or out of the window to give copies to another app.

@@ -46,6 +46,8 @@ If Quick Look can't make a thumbnail within a few seconds, fm falls back to the 
 
 ## Syntax theme
 
-The colors of code previews come from `theme.syntax` in the [[Configuration]]. The default is `base16-ocean.dark` in dark mode and `InspiredGitHub` in light mode. Available themes:
+Code previews follow the [theme preset](Configuration#theme-presets): Catppuccin uses Catppuccin's code colors, Nord uses Nord's, and so on. Tokyo Night, Kanagawa and Rosé Pine have no ready-made theme in bat, so fm builds one from their own colors.
 
-`base16-ocean.dark`, `base16-eighties.dark`, `base16-mocha.dark`, `base16-ocean.light`, `InspiredGitHub`, `Solarized (dark)`, `Solarized (light)`
+To use different code colors, set `theme.syntax` in the [[Configuration]] or pick one under **Code previews** in the Settings window (`⌘,`). Available themes:
+
+`base16-ocean.dark`, `base16-eighties.dark`, `base16-mocha.dark`, `base16-ocean.light`, `InspiredGitHub`, `GitHub`, `Tokyo Night`, `Catppuccin Mocha`, `Catppuccin Macchiato`, `Catppuccin Frappe`, `Catppuccin Latte`, `Kanagawa`, `Rosé Pine`, `Rosé Pine Dawn`, `gruvbox-dark`, `gruvbox-light`, `Nord`, `Dracula`, `OneHalfDark`, `OneHalfLight`, `TwoDark`, `Monokai Extended`, `Monokai Extended Light`, `Sublime Snazzy`, `Coldark-Dark`, `Coldark-Cold`, `DarkNeon`, `zenburn`, `Solarized (dark)`, `Solarized (light)`
