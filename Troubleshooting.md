@@ -72,6 +72,10 @@ An app's name must match its name in Applications. A command (like `kitty nvim`)
 - The other app gets copies; the files stay where they are in fm.
 - Dragging out is macOS only.
 
+## The status bar keeps showing a command
+
+Since 0.3.3 a `[[run]]` command that starts an app which keeps running, like `kitty -1 nvim "$@"` (kitty stays open after nvim closes), leaves the status bar after a second and a half. On an older fm, update it (see [[Installation]]); until then the status stays until that app quits.
+
 ## The editor doesn't open, or bulk rename applies nothing
 
 - A terminal editor needs a terminal around it: `editor = "kitty nvim"`, not `editor = "nvim"`.

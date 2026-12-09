@@ -125,6 +125,7 @@ desc = "reveal in Finder"
 - The command runs with `sh -c` in the current folder.
 - The marked files (or the hovered one) are the arguments: `"$@"` is all of them, `"$1"` the first. Always quote them, since file names can contain spaces.
 - It runs in the background without a terminal: there's no input, and output isn't shown. If it fails, the status line shows the exit code and the last line of its error output.
+- While it runs, the status bar shows its `desc` with a spinner. A command still running after a second and a half counts as an app it started (an editor, or a terminal such as `kitty -1 nvim`): it leaves the status bar and only reports back if it fails.
 - `desc` is shown in the help (`?`) and in the which-key popup.
 - A `[[run]]` key takes priority over a default key, like `[keymap]`.
 
