@@ -134,12 +134,21 @@ Like vim, many keys take a count: `5j` moves down 5, `3gt` goes to tab 3, `10G` 
 | `Home` `End` / `Ctrl-a` `Ctrl-e` | start / end of line |
 | `Backspace` / `Delete` `Ctrl-d` | delete before / after the cursor |
 | `Ctrl-w` / `Ctrl-u` / `Ctrl-k` | delete a word / to the start / to the end |
+| `↑` `↓` / `Ctrl-p` `Ctrl-n` | `:` and `/`: earlier / later lines from the history |
+| `Tab` / `Shift-Tab` | `:` only: next / previous suggestion |
 
 Backspace on an empty `/` or `:` line closes it, like vim.
 
 ## Commands
 
 Type `:` and then:
+
+### Completion and history
+
+As you type, a popup above the status bar suggests matching commands with what each does (`:ta` → `tabnew`, `tabclose`). `Tab` puts the next one in the line, `Shift-Tab` the previous one; `Tab` on an empty line lists them all. Arguments complete too: folders for `:cd` and `:tabnew` (after a folder, `Tab` again lists what's inside), the orders for `:sort` and the views for `:view`.
+
+`↑` recalls earlier commands, and only those that start with what you typed, like vim: type `:cd` and press `↑` to go through the folders you went to. `↓` goes forward again, back to what you typed. `/` searches have their own history. Both are kept across restarts in `~/.local/share/fm/` (`cmd_history`, `search_history`).
+
 
 | Command | What it does |
 |---|---|
