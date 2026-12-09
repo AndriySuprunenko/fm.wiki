@@ -145,14 +145,15 @@ Type `:` and then:
 
 ### Completion and history
 
-As you type, a popup above the status bar suggests matching commands with what each does (`:ta` → `tabnew`, `tabclose`). `Tab` puts the next one in the line, `Shift-Tab` the previous one; `Tab` on an empty line lists them all. Arguments complete too: folders for `:cd` and `:tabnew` (after a folder, `Tab` again lists what's inside), the orders for `:sort` and the views for `:view`.
+As you type, a popup above the status bar suggests matching commands with what each does (`:ta` → `tabnew`, `tabclose`). `Tab` puts the next one in the line, `Shift-Tab` the previous one; `Tab` on an empty line lists them all. Arguments complete too: files and folders for `:cd` and `:e`, folders for `:tabnew` (folders come first and end in `/`; after one, `Tab` again lists what's inside), the orders for `:sort` and the views for `:view`.
 
 `↑` recalls earlier commands, and only those that start with what you typed, like vim: type `:cd` and press `↑` to go through the folders you went to. `↓` goes forward again, back to what you typed. `/` searches have their own history. Both are kept across restarts in `~/.local/share/fm/` (`cmd_history`, `search_history`).
 
 
 | Command | What it does |
 |---|---|
-| `:cd <path>` | go to a folder (`~` works; no path = home) |
+| `:cd <path>` | go to a folder (`~` works; no path = home); a file: its folder, with the file selected |
+| `:e <path>` (`:open`, `:edit`) | open a file like `Enter` (its `[open]` app, or unpack an archive); a folder opens in fm; no path = the selected item |
 | `:tabnew [path]` (`:tabe`) | open a new tab, here or at `path` |
 | `:tabclose` (`:tabc`) | close the tab |
 | `:hidden` | show / hide hidden files |

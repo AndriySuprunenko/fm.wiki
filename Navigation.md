@@ -59,7 +59,7 @@ Prefer the parent folder there, like yazi? Set `left_pane = "parent"` in the [[C
 
 ![Typing a path in the path bar; Tab completes folder names](https://raw.githubusercontent.com/AndriySuprunenko/fm/master/docs/screenshots/goto.png)
 
-Click the empty part of the path bar (or the current folder's name), or press `Ctrl-L` / `⌘L`. The bar turns into a text field holding the current path. Edit it and press `Enter`: a folder opens, and a file is shown selected in its folder. `Tab` completes a folder name; when several match it completes as far as they agree and lists them in the status bar. `~` and relative paths work, and `Esc` cancels. Clicking a folder name in the bar still goes straight there.
+Click the empty part of the path bar (or the current folder's name), or press `Ctrl-L` / `⌘L`. The bar turns into a text field holding the current path. Edit it and press `Enter`: a folder opens, and a file is shown selected in its folder. `Tab` completes a file or folder name; when several match it completes as far as they agree and lists them in the status bar. `~` and relative paths work, and `Esc` cancels. Clicking a folder name in the bar still goes straight there.
 
 ## Search in the folder: `/`
 
