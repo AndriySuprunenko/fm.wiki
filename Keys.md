@@ -105,7 +105,7 @@ Like vim, many keys take a count: `5j` moves down 5, `3gt` goes to tab 3, `10G` 
 | `M` | split view: move marked / hovered to the other side | `move_to_other` |
 | `on` | sort by name (again: reverse) | `sort_name` |
 | `om` | sort by date, newest first | `sort_modified` |
-| `os` | sort by size, largest first | `sort_size` |
+| `os` | sort by size, largest first (folders by their counted total) | `sort_size` |
 | `ok` | sort by kind | `sort_kind` |
 | `or` | reverse the order | `sort_reverse` |
 | `R` | reload | `reload` |

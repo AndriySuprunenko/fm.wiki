@@ -155,7 +155,7 @@ The split view shows two folders side by side, the way two-pane file managers do
 |---|---|
 | `on` | name, A → Z |
 | `om` | date modified, newest first |
-| `os` | size, largest first |
+| `os` | size, largest first (folders by the total size inside, once counted) |
 | `ok` | kind ("PNG image", "Rust source"…), then name |
 | `or` | reverse the current order |
 
