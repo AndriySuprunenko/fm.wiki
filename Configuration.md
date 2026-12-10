@@ -33,6 +33,7 @@ If something is wrong, fm shows a warning in the status line and uses the defaul
 | Option | Default | What it does |
 |---|---|---|
 | `show_hidden` | `false` | show files that start with a dot |
+| `folder_sizes` | `true` | add up the size of every folder on screen in the background (like `du`) and show it in the Size column, grid and Details. `false` shows item counts instead; handy on slow network drives |
 | `editor` | none | command for `:config` and bulk rename, e.g. `"kitty nvim"` or `"code --wait"` |
 | `ratios` | `[1, 4, 3]` | widths of the left (places or parent) : current : preview panes |
 | `zoom` | `1.0` | UI scale, from `0.5` to `3.0` |

@@ -16,7 +16,7 @@
 - The **path bar** shows where you are: click a part to go there, or the empty space to type a path (`Ctrl-L`).
 - The **view buttons** at the top right switch between the columns, grid and split views (`\`). The **gear** next to them opens Settings (`⌘,`).
 - The **sidebar** lists your favorite folders, your `m` bookmarks and the disks that are plugged in (see [The Places sidebar](Navigation#the-places-sidebar)). With `left_pane = "parent"` it shows the parent folder instead, like yazi.
-- The **middle pane** is the folder you are in, with Modified, Size and Kind columns as it gets wider. The cursor is the highlighted row.
+- The **middle pane** is the folder you are in, with Modified, Size and Kind columns as it gets wider. Folders show their total size, counted in the background (a big one shows `3.1G…` while counting). The cursor is the highlighted row.
 - The **right pane** previews whatever the cursor is on: a folder's contents, a file's text with syntax colors, an image, an archive… with a details card below (see [[Previews]]).
 - The **status line** shows the mode (`NORMAL`, `VISUAL`, `SEARCH`…), messages and errors, running copies, your position (`3/12`) and the free disk space.
 
