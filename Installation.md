@@ -21,7 +21,7 @@ Test builds aren't signed with an Apple Developer ID, so macOS blocks the first 
 ### When opened as an app
 
 - fm starts in your home folder.
-- It reads your shell's `PATH` at startup, so commands in your config (`kitty`, `code`, `nvim`…) are found just like in a terminal.
+- It reads your shell's `PATH` in the background, so commands in your config (`kitty`, `code`, `nvim`…) are found just like in a terminal. Homebrew's folders, `~/.local/bin` and `~/.cargo/bin` always work, even before your shell answers.
 - To use the app from a terminal too, point your alias at it: `alias fm=/Applications/fm.app/Contents/MacOS/fm`.
 
 ## Build from source

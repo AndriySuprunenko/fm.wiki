@@ -72,6 +72,12 @@ Since 0.4.0, Word, Excel and PowerPoint files open in Microsoft Office when it's
 
 `theme.syntax` in the config wins over the theme preset. Remove it, or pick **Same as theme** under **Code previews** in Settings (`⌘,`). Picking a theme in Settings does this for you.
 
+## A command fails with "kitty: command not found" (or `code`, `nvim` …)
+
+Opened from the Dock or Finder, fm gets macOS's short `PATH` and asks your login shell (`$SHELL -ilc`) for the one a terminal has. Before 0.4.5 it waited only 3 seconds, so a slow shell config (oh-my-zsh, nvm, an update check) made it miss now and then. Update to 0.4.5 or newer.
+
+If a program still isn't found, it lives somewhere your shell's startup files don't add to `PATH`. Use its full path in the config (`cmd = '/opt/homebrew/bin/kitty nvim "$@"'`), or add its folder to `PATH` in `~/.zprofile`.
+
 ## Dragging files to another app doesn't work
 
 - Drag the files all the way out of fm's window (or over the other app's window). Inside fm a drag is fm's own: it moves files between folders.
