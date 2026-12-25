@@ -49,7 +49,7 @@ The environment variable `FM_EDITOR` overrides `editor`. With neither set, `:con
 
 | Option | Default | What it does |
 |---|---|---|
-| `mode` | `"dark"` | a theme preset, see below |
+| `mode` | `"system"` | follow the system's light / dark mode, or a theme preset, see below |
 | `syntax` | the theme's | code colors in the preview, see [[Previews]] |
 | `dir` | periwinkle | folder names, normal-mode badge |
 | `link` | cyan | symlinks |
@@ -67,7 +67,8 @@ A preset sets everything that has a color: the window, the accents above, the fi
 
 | `mode` | Look |
 |---|---|
-| `dark` | fm's ink blue (the default) |
+| `system` | follows the system's light / dark mode (the default), see below |
+| `dark` | fm's ink blue |
 | `light` | fm's light theme |
 | `classic` | the original grey look |
 | `tokyo-night` | Tokyo Night |
@@ -89,7 +90,7 @@ mode = "kanagawa"
 
 ### Follow the system's light / dark mode
 
-With `mode = "system"` fm switches themes when macOS switches between light and dark, including the automatic switch between day and night:
+By default (`mode = "system"`) fm switches themes when macOS switches between light and dark, including the automatic switch between day and night:
 
 ```toml
 [theme]
