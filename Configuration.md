@@ -87,6 +87,19 @@ A preset sets everything that has a color: the window, the accents above, the fi
 mode = "kanagawa"
 ```
 
+### Follow the system's light / dark mode
+
+With `mode = "system"` fm switches themes when macOS switches between light and dark, including the automatic switch between day and night:
+
+```toml
+[theme]
+mode = "system"
+light = "catppuccin-latte"   # default: light
+dark = "nord"                # default: dark
+```
+
+In the Settings window: **Appearance → Theme → Same as system**, then pick a theme for each mode. Colors, `syntax` and `opacity` you set yourself apply in both modes.
+
 ![Every theme preset](https://raw.githubusercontent.com/AndriySuprunenko/fm/master/docs/screenshots/themes.jpg)
 
 Picking a theme in the Settings window also sets the code previews back to the theme's own, so they match. If you set `syntax` by hand, it stays until you change it.
